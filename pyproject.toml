@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "ai-app-skeleton"
+version = "0.2.0"
+description = "AI-optimized app skeleton — FastAPI + PostgreSQL + Celery + Dokploy"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.34",
+    "sqlalchemy[asyncio]>=2.0",
+    "asyncpg>=0.30",
+    "alembic>=1.14",
+    "redis[hiredis]>=5.2",
+    "celery>=5.4",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "python-decouple>=3.8",
+    "httpx>=0.28",
+    "python-multipart>=0.0.18",
+    "itsdangerous>=2.2",
+    # AI/ML
+    "openai>=1.55",
+    "anthropic>=0.47",
+    "tiktoken>=0.8",
+    # Agent frameworks (choose one)
+    # "pydantic-ai",
+    # "langgraph",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "httpx>=0.28",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "ipython>=8.30",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "W"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.13"
+strict = false
+ignore_missing_imports = true
